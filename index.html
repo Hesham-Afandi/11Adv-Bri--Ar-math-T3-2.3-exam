@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📐 رياضيات 11 متقدم- المتتاليات والمتسلسلات الحسابية (9.3)</title>
+    <title>📐 Grade 11 Advanced Inspire - Arithmetic Sequences & Series (2.3)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Cairo', sans-serif; }
+        body.en-mode { font-family: 'Inter', sans-serif; }
         .correct { background-color: #dcfce7 !important; border-color: #16a34a !important; }
         .incorrect { background-color: #fee2e2 !important; border-color: #dc2626 !important; }
         .formula { font-family: 'Times New Roman', serif; font-style: italic; direction: ltr; display: inline-block; }
@@ -20,412 +21,568 @@
         .grade-good { background: #fef3c7; color: #92400e; }
         .grade-pass { background: #dbeafe; color: #1e40af; }
         .grade-fail { background: #fee2e2; color: #991b1b; }
+        
+        /* Language Switcher */
+        .lang-switch {
+            position: fixed; top: 16px; left: 16px; z-index: 100;
+            background: white; padding: 6px; border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); display: flex; gap: 4px;
+            border: 2px solid #0d9488;
+        }
+        [dir="ltr"] .lang-switch { left: auto; right: 16px; }
+        .lang-btn {
+            padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: bold;
+            transition: all 0.3s; border: none; font-size: 0.875rem;
+            background: transparent; color: #6b7280;
+        }
+        .lang-btn.active { background: #0d9488; color: white; box-shadow: 0 2px 6px rgba(13,148,136,0.4); }
+        .lang-btn:hover:not(.active) { background: #f0fdfa; color: #0d9488; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 p-4 md:p-8 min-h-screen">
 
+    <!-- Language Switcher -->
+    <div class="lang-switch no-print">
+        <button class="lang-btn active" onclick="setLanguage('ar')" id="btn-ar">عربي</button>
+        <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">EN</button>
+    </div>
+
     <!-- Timer -->
     <div id="timer-container" class="max-w-4xl mx-auto mb-4 text-center no-print">
         <div class="bg-white p-4 rounded-xl shadow-md inline-block border-2 border-teal-100">
-            <span class="text-gray-600 ml-2">⏱️ الوقت المتبقي:</span>
+            <span class="text-gray-600 ml-2" data-ar="⏱️ الوقت المتبقي:" data-en="⏱️ Time Remaining:">⏱️ الوقت المتبقي:</span>
             <span id="timer" class="text-2xl font-bold text-teal-600 font-mono">45:00</span>
         </div>
     </div>
 
     <!-- Controls -->
     <div class="max-w-4xl mx-auto mb-6 flex flex-wrap gap-3 justify-center no-print">
-        <button onclick="toggleAnswers()" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer">
-            👁️ إظهار / إخفاء الإجابات
-        </button>
-        <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-900 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer">
-            🖨️ طباعة / PDF
-        </button>
+        <button onclick="toggleAnswers()" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer" data-ar="👁️ إظهار / إخفاء الإجابات" data-en="👁️ Show / Hide Answers">👁️ إظهار / إخفاء الإجابات</button>
+        <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-900 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer" data-ar="🖨️ طباعة / PDF" data-en="🖨️ Print / PDF">🖨️ طباعة / PDF</button>
     </div>
 
     <!-- Header -->
     <header class="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow-md mb-8 border-r-4 border-teal-600">
         <div class="text-center">
-            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">📐 رياضيات الصف الحادي عشر متقدم</h1>
-            <h2 class="text-lg text-teal-600 font-semibold">المتتاليات والمتسلسلات الحسابية ورمز سيجما (9.3)</h2>
-            <p class="text-sm text-gray-600 mt-2">Arithmetic Series, Arithmetic Means & Sigma Notation</p>
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2" data-ar="📐 رياضيات الصف الحادي عشر متقدم - Inspire" data-en="📐 Grade 11 Advanced Mathematics - Inspire">📐 رياضيات الصف الحادي عشر متقدم - Inspire</h1>
+            <h2 class="text-lg text-teal-600 font-semibold" data-ar="الدرس 2.3: المتتاليات والمتسلسلات الحسابية" data-en="Lesson 2.3: Arithmetic Sequences & Series">الدرس 2.3: المتتاليات والمتسلسلات الحسابية</h2>
+            <p class="text-sm text-gray-600 mt-2" data-ar="المتتالية الحسابية، الوسط الحسابي، رمز سيجما، والتطبيقات" data-en="Arithmetic Sequences, Arithmetic Means, Sigma Notation & Applications">المتتالية الحسابية، الوسط الحسابي، رمز سيجما، والتطبيقات</p>
         </div>
         <div class="mt-4 flex flex-wrap justify-center gap-4 text-sm text-gray-600">
-            <span>📅 التاريخ: <input type="text" class="border-b border-gray-400 bg-transparent w-28 text-center"></span>
-            <span>👤 الاسم: <input type="text" id="studentName" class="border-b border-gray-400 bg-transparent w-32 text-center" placeholder="أدخل الاسم"></span>
-            <span>🏫 الشعبة: <input type="text" id="studentClass" class="border-b border-gray-400 bg-transparent w-28 text-center" placeholder="الفصل"></span>
-            <span>⏱️ المدة: 45 دقيقة</span>
-            <span>📊 المجموع: 100 درجة</span>
+            <span><span data-ar="📅 التاريخ:" data-en="📅 Date:">📅 التاريخ:</span> <input type="text" class="border-b border-gray-400 bg-transparent w-28 text-center"></span>
+            <span><span data-ar="👤 الاسم:" data-en="👤 Name:">👤 الاسم:</span> <input type="text" id="studentName" class="border-b border-gray-400 bg-transparent w-32 text-center" placeholder="Enter name"></span>
+            <span><span data-ar="🏫 الشعبة:" data-en="🏫 Class:">🏫 الشعبة:</span> <input type="text" id="studentClass" class="border-b border-gray-400 bg-transparent w-28 text-center" placeholder="Class"></span>
+            <span><span data-ar="⏱️ المدة: 45 دقيقة" data-en="⏱️ Duration: 45 min">⏱️ المدة: 45 دقيقة</span></span>
+            <span><span data-ar="📊 المجموع: 100 درجة" data-en="📊 Total: 100 pts">📊 المجموع: 100 درجة</span></span>
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto space-y-8">
-
-        <!-- Section 1: Arithmetic Sequence & Sum Formulas -->
-        <section class="bg-white p-6 rounded-xl shadow-lg">
-            <h2 class="text-xl font-bold mb-4 text-teal-700">🔹 الجزء الأول: المتتالية الحسابية وقوانين المجموع</h2>
-            <ol id="section1-list" class="space-y-4 text-sm">
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-1">
-                    <strong>1.</strong> أساس المتتالية الحسابية (d) يُحسب عن طريق:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q1" value="a" class="ml-2"> أ) قسمة الحد الثاني على الأول</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q1" value="b" class="ml-2"> ب) طرح أي حد من الحد الذي يليه مباشرة</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q1" value="c" class="ml-2"> ج) جمع الحدين الأول والأخير</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q1" value="d" class="ml-2"> د) تربيع الفرق بين الحدود</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) d = a₂ - a₁ = a₃ - a₂ (الفرق الثابت)</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-2">
-                    <strong>2.</strong> إذا عُرف الحد الأول والحد الأخير وعدد الحدود، فإن قانون المجموع الأنسب هو:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q2" value="a" class="ml-2"> أ) <span class="formula">Sn = n/2 [2a₁ + (n-1)d]</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q2" value="b" class="ml-2"> ب) <span class="formula">Sn = n/2 (a₁ + an)</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q2" value="c" class="ml-2"> ج) <span class="formula">Sn = n × a₁</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q2" value="d" class="ml-2"> د) <span class="formula">Sn = a₁ × rⁿ</span></label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) يستخدم عند معرفة الطرفين (الأول والأخير)</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-3">
-                    <strong>3.</strong> إذا عُرف الحد الأول والأساس فقط (دون معرفة الحد الأخير)، نستخدم القانون:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q3" value="a" class="ml-2"> أ) <span class="formula">Sn = n/2 (a₁ + an)</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q3" value="b" class="ml-2"> ب) <span class="formula">Sn = n/2 [2a₁ + (n-1)d]</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q3" value="c" class="ml-2"> ج) <span class="formula">Sn = a₁ + nd</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q3" value="d" class="ml-2"> د) <span class="formula">Sn = n(a₁ - d)</span></label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) يعوض عن عدم معرفة الحد الأخير باستخدام الأساس d</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-4">
-                    <strong>4.</strong> الحد العام للمتتالية الحسابية يُعطى بالصيغة:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q4" value="a" class="ml-2"> أ) <span class="formula">an = a₁ × rⁿ⁻¹</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q4" value="b" class="ml-2"> ب) <span class="formula">an = a₁ + (n-1)d</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q4" value="c" class="ml-2"> ج) <span class="formula">an = n/2 (a₁ + an)</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q4" value="d" class="ml-2"> د) <span class="formula">an = a₁ + nd</span></label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) الصيغة الأساسية لإيجاد أي حد بدلالة رقمه n</div>
-                </li>
-            </ol>
-        </section>
-
-        <!-- Section 2: Arithmetic Means -->
-        <section class="bg-white p-6 rounded-xl shadow-lg">
-            <h2 class="text-xl font-bold mb-4 text-teal-700">🔹 الجزء الثاني: الوسط الحسابي</h2>
-            <ol id="section2-list" class="space-y-4 text-sm">
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-5">
-                    <strong>5.</strong> لإدراج k حدود وسط حسابي بين عددين a و b، نحسب الأساس d بالقانون:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q5" value="a" class="ml-2"> أ) <span class="formula">d = (b - a) / k</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q5" value="b" class="ml-2"> ب) <span class="formula">d = (b - a) / (k + 1)</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q5" value="c" class="ml-2"> ج) <span class="formula">d = (b + a) / (k + 1)</span></label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q5" value="d" class="ml-2"> د) <span class="formula">d = (b - a) / (k - 1)</span></label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) نقسم الفرق الكلي على عدد الفترات (عدد الحدود المدرجة + 1)</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-6">
-                    <strong>6.</strong> عند إدراج 3 حدود وسط حسابي بين 2 و 22، فإن قيمة الأساس d تساوي:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q6" value="a" class="ml-2"> أ) 4</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q6" value="b" class="ml-2"> ب) 5</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q6" value="c" class="ml-2"> ج) 6</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q6" value="d" class="ml-2"> د) 20</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) d = (22-2)/(3+1) = 20/4 = 5</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-7">
-                    <strong>7.</strong> بناءً على السؤال السابق، الحدود الثلاثة المدرجة هي:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q7" value="a" class="ml-2"> أ) 6, 11, 16</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q7" value="b" class="ml-2"> ب) 7, 12, 17</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q7" value="c" class="ml-2"> ج) 5, 10, 15</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q7" value="d" class="ml-2"> د) 8, 13, 18</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) 2+5=7، 7+5=12، 12+5=17 (والحد التالي 17+5=22)</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-8">
-                    <strong>8.</strong> عدد الفترات الناتجة عن إدراج k حدود وسط حسابي يساوي:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q8" value="a" class="ml-2"> أ) k</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q8" value="b" class="ml-2"> ب) k - 1</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q8" value="c" class="ml-2"> ج) k + 1</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q8" value="d" class="ml-2"> د) 2k</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ج) دائماً عدد الفترات يزيد بواحد عن عدد الحدود المدرجة</div>
-                </li>
-            </ol>
-        </section>
-
-        <!-- Section 3: Sigma Notation -->
-        <section class="bg-white p-6 rounded-xl shadow-lg">
-            <h2 class="text-xl font-bold mb-4 text-teal-700">🔹 الجزء الثالث: رمز المجموع (Sigma Notation)</h2>
-            <ol id="section3-list" class="space-y-4 text-sm">
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-9">
-                    <strong>9.</strong> قيمة المجموع <span class="formula">∑(k=1 to 5) (4k - 3)</span> تساوي:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q9" value="a" class="ml-2"> أ) 35</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q9" value="b" class="ml-2"> ب) 40</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q9" value="c" class="ml-2"> ج) 45</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q9" value="d" class="ml-2"> د) 50</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ج) 1+5+9+13+17 = 45</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-10">
-                    <strong>10.</strong> إذا بدأ العداد في سيجما من k=0 بدلاً من k=1، فإن:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q10" value="a" class="ml-2"> أ) المجموع لا يتغير</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q10" value="b" class="ml-2"> ب) يجب تعويض 0 كأول قيمة مما يغير عدد الحدود والنتيجة</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q10" value="c" class="ml-2"> ج) نتجاهل الصفر ونبدأ من 1</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q10" value="d" class="ml-2"> د) نطرح القيمة الأولى من المجموع</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) البدء من 0 يضيف حداً إضافياً ويغير النتيجة النهائية</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-11">
-                    <strong>11.</strong> الرمز Σ يمثل عملية:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q11" value="a" class="ml-2"> أ) الضرب المتكرر</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q11" value="b" class="ml-2"> ب) الجمع المتكرر لحدود متتالية</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q11" value="c" class="ml-2"> ج) إيجاد النهاية</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q11" value="d" class="ml-2"> د) الاشتقاق</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) سيجما هي اختصار لعملية الجمع</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-12">
-                    <strong>12.</strong> في الصيغة <span class="formula">∑(k=1 to n) ak</span>، يمثل الحرف k:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q12" value="a" class="ml-2"> أ) الحد الأخير فقط</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q12" value="b" class="ml-2"> ب) عداداً يأخذ قيماً صحيحة متتالية من الحد الأدنى إلى الأعلى</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q12" value="c" class="ml-2"> ج) أساس المتتالية</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q12" value="d" class="ml-2"> د) عدد الحدود الكلي</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) k هو متغير العداد الذي يتغير مع كل حد</div>
-                </li>
-            </ol>
-        </section>
-
-        <!-- Section 4: Word Problems & SAT Tips -->
-        <section class="bg-white p-6 rounded-xl shadow-lg">
-            <h2 class="text-xl font-bold mb-4 text-teal-700">🔹 الجزء الرابع: التطبيقات العملية ونصائح SAT/ACT</h2>
-            <ol id="section4-list" class="space-y-4 text-sm">
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-13">
-                    <strong>13.</strong> إذا زاد المبلغ المدخر بمقدار ثابت كل شهر، فإن النموذج الرياضي هو:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q13" value="a" class="ml-2"> أ) متتالية هندسية</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q13" value="b" class="ml-2"> ب) متتالية حسابية</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q13" value="c" class="ml-2"> ج) دالة أسية</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q13" value="d" class="ml-2"> د) متتالية فيبوناتشي</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) الزيادة بمقدار ثابت تعني فرقاً مشتركاً (حسابية)</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-14">
-                    <strong>14.</strong> فخ "عدد الحدود" في المسائل اللفظية: "من السنة الأولى إلى الخامسة" يعني أن n تساوي:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q14" value="a" class="ml-2"> أ) 4</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q14" value="b" class="ml-2"> ب) 5</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q14" value="c" class="ml-2"> ج) 6</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q14" value="d" class="ml-2"> د) تعتمد على الشهر</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) العدد يشمل الطرفين (1، 2، 3، 4، 5) أي 5 حدود</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-15">
-                    <strong>15.</strong> عند إيجاد عدد الحدود n من معادلة المجموع Sn، إذا نتج حلان أحدهما سالب، فإننا:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q15" value="a" class="ml-2"> أ) نأخذ الحل السالب</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q15" value="b" class="ml-2"> ب) نأخذ الحل الموجب ونتجاهل السالب دائماً</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q15" value="c" class="ml-2"> ج) نجمع الحلين</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q15" value="d" class="ml-2"> د) نعتبر المسألة مستحيلة</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) عدد الحدود n يجب أن يكون عدداً طبيعياً موجباً</div>
-                </li>
-                <li class="border-r-4 border-teal-500 pr-4 py-2" id="q-16">
-                    <strong>16.</strong> للتمييز السريع قبل الحل: إذا كان الفرق بين الحدود ثابتاً، فهي:<br>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q16" value="a" class="ml-2"> أ) هندسية فوراً</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q16" value="b" class="ml-2"> ب) حسابية فوراً ولا تضيع وقتك في القسمة</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q16" value="c" class="ml-2"> ج) لا حسابية ولا هندسية</label>
-                    <label class="mr-4 cursor-pointer block mt-1"><input type="radio" name="q16" value="d" class="ml-2"> د) تحتاج آلة حاسبة لتحديد النوع</label>
-                    <div class="answer-box text-green-700 mt-2 font-medium hidden">✅ الإجابة: ب) ثبات الفرق هو المعيار الحاسم للمتتالية الحسابية</div>
-                </li>
-            </ol>
-        </section>
-
-        <!-- Submit Button -->
-        <div class="text-center no-print pb-8">
-            <button onclick="gradeExam()" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-lg px-10 py-4 rounded-xl font-bold shadow-xl transition transform hover:scale-105 cursor-pointer">
-                📝 تسليم وتصحيح الامتحان
-            </button>
-        </div>
+    <main class="max-w-4xl mx-auto space-y-8" id="exam-content">
+        <!-- Questions rendered by JS -->
     </main>
+
+    <!-- Submit Button -->
+    <div class="text-center no-print pb-8 mt-8">
+        <button onclick="gradeExam()" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-lg px-10 py-4 rounded-xl font-bold shadow-xl transition transform hover:scale-105 cursor-pointer" data-ar="📝 تسليم وتصحيح الامتحان" data-en="📝 Submit & Grade Exam">📝 تسليم وتصحيح الامتحان</button>
+    </div>
 
     <!-- Results Panel -->
     <div id="results-panel" class="max-w-4xl mx-auto mt-8 bg-white p-8 rounded-2xl shadow-2xl border-t-4 border-emerald-500 hidden no-print">
-        <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">📊 نتائج الامتحان</h2>
+        <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center" data-ar="📊 نتائج الامتحان" data-en="📊 Exam Results">📊 نتائج الامتحان</h2>
         <div class="grid md:grid-cols-3 gap-4 mb-6">
-            <div class="bg-blue-50 p-4 rounded-xl text-center"><p>اسم الطالب</p><p id="res-name" class="font-bold text-xl text-teal-700">-</p></div>
-            <div class="bg-purple-50 p-4 rounded-xl text-center"><p>التاريخ</p><p id="res-date" class="font-bold text-xl text-purple-700">-</p></div>
-            <div class="bg-emerald-50 p-4 rounded-xl text-center"><p>المجموع</p><p id="res-total" class="font-bold text-3xl text-emerald-600">0 / 100</p></div>
+            <div class="bg-blue-50 p-4 rounded-xl text-center"><p data-ar="اسم الطالب" data-en="Student Name">اسم الطالب</p><p id="res-name" class="font-bold text-xl text-teal-700">-</p></div>
+            <div class="bg-purple-50 p-4 rounded-xl text-center"><p data-ar="التاريخ" data-en="Date">التاريخ</p><p id="res-date" class="font-bold text-xl text-purple-700">-</p></div>
+            <div class="bg-emerald-50 p-4 rounded-xl text-center"><p data-ar="المجموع" data-en="Score">المجموع</p><p id="res-total" class="font-bold text-3xl text-emerald-600">0 / 100</p></div>
         </div>
 
         <div class="text-center mb-6">
-            <span id="success-badge" class="success-badge grade-excellent">ممتاز - 100%</span>
+            <span id="success-badge" class="success-badge grade-excellent">-</span>
             <p id="success-percent" class="text-4xl font-bold text-emerald-600 mt-2">100%</p>
-            <p class="text-sm text-gray-500">نسبة النجاح</p>
+            <p class="text-sm text-gray-500" data-ar="نسبة النجاح" data-en="Success Rate">نسبة النجاح</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl mb-6">
-            <h3 class="font-bold text-lg mb-4 text-gray-800">📈 تفصيل الأداء حسب القسم:</h3>
+            <h3 class="font-bold text-lg mb-4 text-gray-800" data-ar="📈 تفصيل الأداء حسب القسم:" data-en="📈 Performance Breakdown:">📈 تفصيل الأداء حسب القسم:</h3>
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
-                    <span class="text-gray-700">المتتالية الحسابية وقوانين المجموع</span>
+                    <span class="text-gray-700" data-ar="المتتالية الحسابية وقوانين المجموع" data-en="Arithmetic Sequence & Sum Formulas">المتتالية الحسابية وقوانين المجموع</span>
                     <span id="sec1-score" class="font-bold text-teal-600">0/4</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-gray-700">الوسط الحسابي</span>
+                    <span class="text-gray-700" data-ar="الوسط الحسابي" data-en="Arithmetic Means">الوسط الحسابي</span>
                     <span id="sec2-score" class="font-bold text-teal-600">0/4</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-gray-700">رمز المجموع (Sigma)</span>
+                    <span class="text-gray-700" data-ar="رمز المجموع (Sigma)" data-en="Sigma Notation">رمز المجموع (Sigma)</span>
                     <span id="sec3-score" class="font-bold text-teal-600">0/4</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-gray-700">التطبيقات ونصائح SAT</span>
+                    <span class="text-gray-700" data-ar="التطبيقات ونصائح SAT" data-en="Applications & SAT Tips">التطبيقات ونصائح SAT</span>
                     <span id="sec4-score" class="font-bold text-teal-600">0/4</span>
                 </div>
             </div>
         </div>
 
         <div class="text-center mb-6">
-            <button id="sendEmailBtn" onclick="sendResultsToEmail()" class="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white text-lg px-8 py-3 rounded-xl font-bold shadow-xl transition transform hover:scale-105 cursor-pointer">
-                📧 إرسال النتائج للمعلم
-            </button>
+            <button id="sendEmailBtn" onclick="sendResultsToEmail()" class="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white text-lg px-8 py-3 rounded-xl font-bold shadow-xl transition transform hover:scale-105 cursor-pointer" data-ar="📧 إرسال النتائج للمعلم" data-en="📧 Send Results to Teacher">📧 إرسال النتائج للمعلم</button>
             <p id="emailStatus" class="text-sm mt-2 text-center font-medium"></p>
         </div>
 
         <div class="flex gap-3 justify-center">
-            <button onclick="window.print()" class="bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold">🖨️ طباعة النتائج</button>
+            <button onclick="window.print()" class="bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" data-ar="🖨️ طباعة النتائج" data-en="🖨️ Print Results">🖨️ طباعة النتائج</button>
         </div>
     </div>
 
     <footer class="max-w-4xl mx-auto mt-10 mb-8 text-center text-gray-500 text-sm no-print">
-        © الرياضيات للصف الحادي عشر متقدم | المتتاليات والمتسلسلات الحسابية (9.3) | Mr. Mohammed Hesham
+        © <span data-ar="الرياضيات للصف الحادي عشر متقدم - Inspire | الدرس 2.3: المتتاليات والمتسلسلات الحسابية" data-en="Grade 11 Advanced Math - Inspire | Lesson 2.3: Arithmetic Sequences & Series">الرياضيات للصف الحادي عشر متقدم - Inspire | الدرس 2.3: المتتاليات والمتسلسلات الحسابية</span> | Mr. Mohammed Hesham
     </footer>
 
-    <script>
-        const PUBLIC_KEY = "Rb3Lq8tXaFmc5YHUH";
-        const SERVICE_ID = "service_w15m64i";
-        const TEMPLATE_ID = "template_5b0u2tq";
-        const TARGET_EMAIL = "mohammedhesham872@gmail.com";
-        (function(){ emailjs.init(PUBLIC_KEY); })();
-
-        let timeRemaining = 2700;
-        let timerInterval;
-
-        function startTimer() {
-            document.getElementById('timer-container').style.display = 'block';
-            timerInterval = setInterval(() => {
-                timeRemaining--;
-                const minutes = Math.floor(timeRemaining / 60);
-                const seconds = timeRemaining % 60;
-                const timerEl = document.getElementById('timer');
-                timerEl.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
-                if (timeRemaining <= 300) timerEl.classList.add('timer-warning');
-                if (timeRemaining <= 0) {
-                    clearInterval(timerInterval);
-                    alert("انتهى الوقت! سيتم تسليم الامتحان تلقائياً.");
-                    gradeExam();
+<script>
+// ==================== EXAM DATA (BILINGUAL) ====================
+const examData = {
+    sections: [
+        {
+            id: 'sec1',
+            title: { ar: '🔹 الجزء الأول: المتتالية الحسابية وقوانين المجموع', en: '🔹 Part 1: Arithmetic Sequence & Sum Formulas' },
+            questions: [
+                {
+                    q: { ar: 'أساس المتتالية الحسابية (d) يُحسب عن طريق:', en: 'The common difference (d) of an arithmetic sequence is calculated by:' },
+                    options: [
+                        { ar: 'قسمة الحد الثاني على الأول', en: 'Dividing the second term by the first' },
+                        { ar: 'طرح أي حد من الحد الذي يليه مباشرة', en: 'Subtracting any term from the term immediately after it' },
+                        { ar: 'جمع الحدين الأول والأخير', en: 'Adding the first and last terms' },
+                        { ar: 'تربيع الفرق بين الحدود', en: 'Squaring the difference between terms' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'd = a₂ - a₁ = a₃ - a₂ (الفرق الثابت)', en: 'd = a₂ - a₁ = a₃ - a₂ (the constant difference)' }
+                },
+                {
+                    q: { ar: 'إذا عُرف الحد الأول والحد الأخير وعدد الحدود، فإن قانون المجموع الأنسب هو:', en: 'If the first term, last term, and number of terms are known, the most suitable sum formula is:' },
+                    options: [
+                        { ar: 'Sn = n/2 [2a₁ + (n-1)d]', en: 'Sn = n/2 [2a₁ + (n-1)d]' },
+                        { ar: 'Sn = n/2 (a₁ + an)', en: 'Sn = n/2 (a₁ + an)' },
+                        { ar: 'Sn = n × a₁', en: 'Sn = n × a₁' },
+                        { ar: 'Sn = a₁ × rⁿ', en: 'Sn = a₁ × rⁿ' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'يستخدم عند معرفة الطرفين (الأول والأخير)', en: 'Used when both endpoints (first and last) are known' }
+                },
+                {
+                    q: { ar: 'إذا عُرف الحد الأول والأساس فقط (دون معرفة الحد الأخير)، نستخدم القانون:', en: 'If only the first term and common difference are known (without the last term), we use:' },
+                    options: [
+                        { ar: 'Sn = n/2 (a₁ + an)', en: 'Sn = n/2 (a₁ + an)' },
+                        { ar: 'Sn = n/2 [2a₁ + (n-1)d]', en: 'Sn = n/2 [2a₁ + (n-1)d]' },
+                        { ar: 'Sn = a₁ + nd', en: 'Sn = a₁ + nd' },
+                        { ar: 'Sn = n(a₁ - d)', en: 'Sn = n(a₁ - d)' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'يعوض عن عدم معرفة الحد الأخير باستخدام الأساس d', en: 'Compensates for unknown last term using common difference d' }
+                },
+                {
+                    q: { ar: 'الحد العام للمتتالية الحسابية يُعطى بالصيغة:', en: 'The general term of an arithmetic sequence is given by the formula:' },
+                    options: [
+                        { ar: 'an = a₁ × rⁿ⁻¹', en: 'an = a₁ × rⁿ⁻¹' },
+                        { ar: 'an = a₁ + (n-1)d', en: 'an = a₁ + (n-1)d' },
+                        { ar: 'an = n/2 (a₁ + an)', en: 'an = n/2 (a₁ + an)' },
+                        { ar: 'an = a₁ + nd', en: 'an = a₁ + nd' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'الصيغة الأساسية لإيجاد أي حد بدلالة رقمه n', en: 'The fundamental formula to find any term based on its number n' }
                 }
-            }, 1000);
-        }
-
-        function toggleAnswers() {
-            document.querySelectorAll('.answer-box').forEach(el => el.classList.toggle('hidden'));
-        }
-
-        function gradeExam() {
-            let correctCount = 0;
-            const correctAnswers = [
-                'b','b','b','b',  // Q1-4: Arithmetic Seq & Sum
-                'b','b','b','c',  // Q5-8: Arithmetic Means
-                'c','b','b','b',  // Q9-12: Sigma Notation
-                'b','b','b','b'   // Q13-16: Apps & SAT Tips
-            ];
-
-            let sec1 = 0, sec2 = 0, sec3 = 0, sec4 = 0;
-
-            for(let i=1; i<=16; i++){
-                const selected = document.querySelector(`input[name="q${i}"]:checked`);
-                const li = document.getElementById(`q-${i}`);
-                const isCorrect = selected && selected.value === correctAnswers[i-1];
-                
-                if (isCorrect) {
-                    correctCount++;
-                    li.classList.add('correct');
-                    li.classList.remove('incorrect');
-                    if (i <= 4) sec1++;
-                    else if (i <= 8) sec2++;
-                    else if (i <= 12) sec3++;
-                    else sec4++;
-                } else {
-                    li.classList.add('incorrect');
-                    li.classList.remove('correct');
+            ]
+        },
+        {
+            id: 'sec2',
+            title: { ar: '🔹 الجزء الثاني: الوسط الحسابي', en: '🔹 Part 2: Arithmetic Means' },
+            questions: [
+                {
+                    q: { ar: 'لإدراج k حدود وسط حسابي بين عددين a و b، نحسب الأساس d بالقانون:', en: 'To insert k arithmetic means between two numbers a and b, we calculate d by:' },
+                    options: [
+                        { ar: 'd = (b - a) / k', en: 'd = (b - a) / k' },
+                        { ar: 'd = (b - a) / (k + 1)', en: 'd = (b - a) / (k + 1)' },
+                        { ar: 'd = (b + a) / (k + 1)', en: 'd = (b + a) / (k + 1)' },
+                        { ar: 'd = (b - a) / (k - 1)', en: 'd = (b - a) / (k - 1)' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'نقسم الفرق الكلي على عدد الفترات (عدد الحدود المدرجة + 1)', en: 'Divide total difference by number of intervals (inserted terms + 1)' }
+                },
+                {
+                    q: { ar: 'عند إدراج 3 حدود وسط حسابي بين 2 و 22، فإن قيمة الأساس d تساوي:', en: 'When inserting 3 arithmetic means between 2 and 22, the value of d equals:' },
+                    options: [
+                        { ar: '4', en: '4' },
+                        { ar: '5', en: '5' },
+                        { ar: '6', en: '6' },
+                        { ar: '20', en: '20' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'd = (22-2)/(3+1) = 20/4 = 5', en: 'd = (22-2)/(3+1) = 20/4 = 5' }
+                },
+                {
+                    q: { ar: 'بناءً على السؤال السابق، الحدود الثلاثة المدرجة هي:', en: 'Based on the previous question, the three inserted terms are:' },
+                    options: [
+                        { ar: '6, 11, 16', en: '6, 11, 16' },
+                        { ar: '7, 12, 17', en: '7, 12, 17' },
+                        { ar: '5, 10, 15', en: '5, 10, 15' },
+                        { ar: '8, 13, 18', en: '8, 13, 18' }
+                    ],
+                    correct: 1,
+                    answer: { ar: '2+5=7، 7+5=12، 12+5=17 (والحد التالي 17+5=22)', en: '2+5=7, 7+5=12, 12+5=17 (next term 17+5=22)' }
+                },
+                {
+                    q: { ar: 'عدد الفترات الناتجة عن إدراج k حدود وسط حسابي يساوي:', en: 'The number of intervals resulting from inserting k arithmetic means equals:' },
+                    options: [
+                        { ar: 'k', en: 'k' },
+                        { ar: 'k - 1', en: 'k - 1' },
+                        { ar: 'k + 1', en: 'k + 1' },
+                        { ar: '2k', en: '2k' }
+                    ],
+                    correct: 2,
+                    answer: { ar: 'دائماً عدد الفترات يزيد بواحد عن عدد الحدود المدرجة', en: 'Number of intervals is always one more than inserted terms' }
                 }
-            }
-
-            const score = (correctCount / 16) * 100;
-            const successRate = Math.round(score);
-            
-            document.getElementById('res-total').textContent = `${Math.round(score)} / 100`;
-            document.getElementById('res-name').textContent = document.getElementById('studentName').value || 'طالب';
-            document.getElementById('res-date').textContent = new Date().toLocaleDateString('ar-AE');
-            
-            document.getElementById('sec1-score').textContent = `${sec1}/4`;
-            document.getElementById('sec2-score').textContent = `${sec2}/4`;
-            document.getElementById('sec3-score').textContent = `${sec3}/4`;
-            document.getElementById('sec4-score').textContent = `${sec4}/4`;
-            
-            const badge = document.getElementById('success-badge');
-            const percent = document.getElementById('success-percent');
-            percent.textContent = `${successRate}%`;
-            
-            if(successRate >= 90) { badge.textContent = 'ممتاز'; badge.className = 'success-badge grade-excellent'; }
-            else if(successRate >= 75) { badge.textContent = 'جيد جداً'; badge.className = 'success-badge grade-good'; }
-            else if(successRate >= 50) { badge.textContent = 'جيد'; badge.className = 'success-badge grade-pass'; }
-            else { badge.textContent = 'يحتاج تحسين'; badge.className = 'success-badge grade-fail'; }
-            
-            document.getElementById('results-panel').classList.remove('hidden');
-            document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
-            document.getElementById('sendEmailBtn').classList.remove('hidden');
+            ]
+        },
+        {
+            id: 'sec3',
+            title: { ar: '🔹 الجزء الثالث: رمز المجموع (Sigma Notation)', en: '🔹 Part 3: Sigma Notation' },
+            questions: [
+                {
+                    q: { ar: 'قيمة المجموع ∑(k=1 to 5) (4k - 3) تساوي:', en: 'The value of the sum ∑(k=1 to 5) (4k - 3) equals:' },
+                    options: [
+                        { ar: '35', en: '35' },
+                        { ar: '40', en: '40' },
+                        { ar: '45', en: '45' },
+                        { ar: '50', en: '50' }
+                    ],
+                    correct: 2,
+                    answer: { ar: '1+5+9+13+17 = 45', en: '1+5+9+13+17 = 45' }
+                },
+                {
+                    q: { ar: 'إذا بدأ العداد في سيجما من k=0 بدلاً من k=1، فإن:', en: 'If the index in sigma starts at k=0 instead of k=1, then:' },
+                    options: [
+                        { ar: 'المجموع لا يتغير', en: 'The sum does not change' },
+                        { ar: 'يجب تعويض 0 كأول قيمة مما يغير عدد الحدود والنتيجة', en: 'Must substitute 0 as first value, changing number of terms and result' },
+                        { ar: 'نتجاهل الصفر ونبدأ من 1', en: 'Ignore zero and start from 1' },
+                        { ar: 'نطرح القيمة الأولى من المجموع', en: 'Subtract the first value from the sum' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'البدء من 0 يضيف حداً إضافياً ويغير النتيجة النهائية', en: 'Starting from 0 adds an extra term and changes the final result' }
+                },
+                {
+                    q: { ar: 'الرمز Σ يمثل عملية:', en: 'The symbol Σ represents the operation of:' },
+                    options: [
+                        { ar: 'الضرب المتكرر', en: 'Repeated multiplication' },
+                        { ar: 'الجمع المتكرر لحدود متتالية', en: 'Repeated addition of sequence terms' },
+                        { ar: 'إيجاد النهاية', en: 'Finding the limit' },
+                        { ar: 'الاشتقاق', en: 'Differentiation' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'سيجما هي اختصار لعملية الجمع', en: 'Sigma is a compact notation for addition' }
+                },
+                {
+                    q: { ar: 'في الصيغة ∑(k=1 to n) ak، يمثل الحرف k:', en: 'In the formula ∑(k=1 to n) ak, the letter k represents:' },
+                    options: [
+                        { ar: 'الحد الأخير فقط', en: 'The last term only' },
+                        { ar: 'عداداً يأخذ قيماً صحيحة متتالية من الحد الأدنى إلى الأعلى', en: 'An index taking consecutive integer values from lower to upper bound' },
+                        { ar: 'أساس المتتالية', en: 'The common difference' },
+                        { ar: 'عدد الحدود الكلي', en: 'The total number of terms' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'k هو متغير العداد الذي يتغير مع كل حد', en: 'k is the index variable that changes with each term' }
+                }
+            ]
+        },
+        {
+            id: 'sec4',
+            title: { ar: '🔹 الجزء الرابع: التطبيقات العملية ونصائح SAT/ACT', en: '🔹 Part 4: Practical Applications & SAT/ACT Tips' },
+            questions: [
+                {
+                    q: { ar: 'إذا زاد المبلغ المدخر بمقدار ثابت كل شهر، فإن النموذج الرياضي هو:', en: 'If the saved amount increases by a constant amount each month, the mathematical model is:' },
+                    options: [
+                        { ar: 'متتالية هندسية', en: 'Geometric sequence' },
+                        { ar: 'متتالية حسابية', en: 'Arithmetic sequence' },
+                        { ar: 'دالة أسية', en: 'Exponential function' },
+                        { ar: 'متتالية فيبوناتشي', en: 'Fibonacci sequence' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'الزيادة بمقدار ثابت تعني فرقاً مشتركاً (حسابية)', en: 'Constant increase means a common difference (arithmetic)' }
+                },
+                {
+                    q: { ar: 'فخ "عدد الحدود" في المسائل اللفظية: "من السنة الأولى إلى الخامسة" يعني أن n تساوي:', en: 'The "number of terms" trap in word problems: "from the first to the fifth year" means n equals:' },
+                    options: [
+                        { ar: '4', en: '4' },
+                        { ar: '5', en: '5' },
+                        { ar: '6', en: '6' },
+                        { ar: 'تعتمد على الشهر', en: 'Depends on the month' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'العدد يشمل الطرفين (1، 2، 3، 4، 5) أي 5 حدود', en: 'The count includes both endpoints (1, 2, 3, 4, 5) = 5 terms' }
+                },
+                {
+                    q: { ar: 'عند إيجاد عدد الحدود n من معادلة المجموع Sn، إذا نتج حلان أحدهما سالب، فإننا:', en: 'When finding the number of terms n from sum equation Sn, if two solutions result and one is negative, we:' },
+                    options: [
+                        { ar: 'نأخذ الحل السالب', en: 'Take the negative solution' },
+                        { ar: 'نأخذ الحل الموجب ونتجاهل السالب دائماً', en: 'Take the positive solution and always ignore the negative' },
+                        { ar: 'نجمع الحلين', en: 'Add the two solutions' },
+                        { ar: 'نعتبر المسألة مستحيلة', en: 'Consider the problem impossible' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'عدد الحدود n يجب أن يكون عدداً طبيعياً موجباً', en: 'Number of terms n must be a positive natural number' }
+                },
+                {
+                    q: { ar: 'للتصنيف السريع قبل الحل: إذا كان الفرق بين الحدود ثابتاً، فهي:', en: 'For quick classification before solving: if the difference between terms is constant, it is:' },
+                    options: [
+                        { ar: 'هندسية فوراً', en: 'Geometric immediately' },
+                        { ar: 'حسابية فوراً ولا تضيع وقتك في القسمة', en: 'Arithmetic immediately, don\'t waste time on division' },
+                        { ar: 'لا حسابية ولا هندسية', en: 'Neither arithmetic nor geometric' },
+                        { ar: 'تحتاج آلة حاسبة لتحديد النوع', en: 'Needs a calculator to determine the type' }
+                    ],
+                    correct: 1,
+                    answer: { ar: 'ثبات الفرق هو المعيار الحاسم للمتتالية الحسابية', en: 'Constant difference is the decisive criterion for arithmetic sequence' }
+                }
+            ]
         }
+    ]
+};
 
-        function sendResultsToEmail() {
-            const btn = document.getElementById('sendEmailBtn');
-            const status = document.getElementById('emailStatus');
-            btn.disabled = true;
-            btn.textContent = '⏳ جاري الإرسال...';
+// ==================== STATE ====================
+let currentLang = 'ar';
+let timeRemaining = 2700;
+let timerInterval;
 
-            const name = document.getElementById('studentName').value || 'N/A';
-            const studentClass = document.getElementById('studentClass').value || 'غير محدد';
-            const date = document.querySelector('input[type="text"]').value || new Date().toLocaleDateString('ar-AE');
-            const score = document.getElementById('res-total').textContent;
-            const successRate = document.getElementById('success-percent').textContent;
-            const sec1 = document.getElementById('sec1-score').textContent;
-            const sec2 = document.getElementById('sec2-score').textContent;
-            const sec3 = document.getElementById('sec3-score').textContent;
-            const sec4 = document.getElementById('sec4-score').textContent;
+// ==================== LANGUAGE SWITCHER ====================
+function setLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    
+    document.body.classList.toggle('en-mode', lang === 'en');
+    
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+    });
+    
+    renderExam();
+}
 
-            let answersHTML = `<div dir="rtl" style="font-family: 'Cairo', sans-serif;">
-                <h3 style="color:#0d9488;">📊 تفصيل الأداء - امتحان المتتاليات والمتسلسلات الحسابية (9.3):</h3>
-                <p><strong>الطالب:</strong> ${name} | <strong>الشعبة:</strong> ${studentClass}</p>
-                <ul>
-                    <li>المتتالية الحسابية وقوانين المجموع: ${sec1}</li>
-                    <li>الوسط الحسابي: ${sec2}</li>
-                    <li>رمز المجموع (Sigma): ${sec3}</li>
-                    <li>التطبيقات ونصائح SAT: ${sec4}</li>
-                </ul>
-                <table style="border:1px solid #e5e7eb; border-collapse:collapse; width:100%; font-size:14px; direction: rtl;">
-                <tr style="background:#0d9488; color:white;"><th style="border:1px solid #e5e7eb; padding:8px;">السؤال</th><th style="border:1px solid #e5e7eb; padding:8px;">الإجابة المختارة</th><th style="border:1px solid #e5e7eb; padding:8px;">الحالة</th></tr>`;
+// ==================== RENDER EXAM ====================
+function renderExam() {
+    const container = document.getElementById('exam-content');
+    const labels = {
+        ar: { option: ['أ', 'ب', 'ج', 'د'], answer: '✅ الإجابة:' },
+        en: { option: ['A', 'B', 'C', 'D'], answer: '✅ Answer:' }
+    };
+    const lbl = labels[currentLang];
+    const isRTL = currentLang === 'ar';
+    
+    let html = '';
+    examData.sections.forEach((section, sIdx) => {
+        html += `
+        <section class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-xl font-bold mb-4 text-teal-700">${section.title[currentLang]}</h2>
+            <ol id="section-${sIdx}-list" class="space-y-4 text-sm">`;
             
-            const correctAnswers = ['b','b','b','b','b','b','b','c','c','b','b','b','b','b','b','b'];
+        section.questions.forEach((q, qIdx) => {
+            const globalIdx = sIdx * 4 + qIdx;
+            const borderSide = isRTL ? 'border-r-4 pr-4' : 'border-l-4 pl-4';
+            html += `
+                <li class="${borderSide} border-teal-500 py-2" id="q-${globalIdx}">
+                    <strong>${globalIdx + 1}.</strong> ${q.q[currentLang]}<br>`;
+                    
+            q.options.forEach((opt, oIdx) => {
+                const radioSide = isRTL ? 'mr-4 ml-2' : 'ml-4 mr-2';
+                html += `
+                    <label class="cursor-pointer block mt-1 ${isRTL ? 'mr-4' : 'ml-4'}">
+                        <input type="radio" name="q${globalIdx}" value="${String.fromCharCode(97 + oIdx)}" class="${radioSide}"> 
+                        ${lbl.option[oIdx]}) ${opt[currentLang]}
+                    </label>`;
+            });
             
-            for(let i=1; i<=16; i++) {
-                const sel = document.querySelector(`input[name="q${i}"]:checked`);
-                const isCorrect = sel && sel.value === correctAnswers[i-1];
-                answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">${i}</td><td style="border:1px solid #e5e7eb; padding:6px;">${sel ? sel.value : '-'}</td><td style="border:1px solid #e5e7eb; padding:6px; color:${isCorrect ? 'green' : 'red'}">${isCorrect ? '✅ صحيح' : '❌ خطأ'}</td></tr>`;
-            }
-            answersHTML += '</table></div>';
+            html += `
+                    <div class="answer-box text-green-700 mt-2 font-medium hidden">
+                        ${lbl.answer} ${lbl.option[q.correct]}) ${q.options[q.correct][currentLang]} — ${q.answer[currentLang]}
+                    </div>
+                </li>`;
+        });
+        
+        html += `
+            </ol>
+        </section>`;
+    });
+    
+    container.innerHTML = html;
+}
 
-            const templateParams = {
-                to_email: TARGET_EMAIL,
-                student_name: name,
-                exam_date: date,
-                total_score: score,
-                success_rate: successRate,
-                answers_table: answersHTML
-            };
-
-            emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
-                .then(() => {
-                    status.textContent = '✅ تم الإرسال بنجاح! تحقق من Gmail.';
-                    status.style.color = '#059669';
-                    btn.textContent = '✓ تم الإرسال';
-                })
-                .catch(err => {
-                    status.textContent = '❌ فشل الإرسال. تحقق من الإعدادات.';
-                    status.style.color = '#dc2626';
-                    btn.disabled = false;
-                    btn.textContent = '📧 إعادة المحاولة';
-                    console.error('EmailJS Error:', err);
-                });
+// ==================== TIMER ====================
+function startTimer() {
+    document.getElementById('timer-container').style.display = 'block';
+    timerInterval = setInterval(() => {
+        timeRemaining--;
+        const minutes = Math.floor(timeRemaining / 60);
+        const seconds = timeRemaining % 60;
+        const timerEl = document.getElementById('timer');
+        timerEl.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+        if (timeRemaining <= 300) timerEl.classList.add('timer-warning');
+        if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            alert(currentLang === 'ar' ? "انتهى الوقت! سيتم تسليم الامتحان تلقائياً." : "Time's up! Exam will be submitted automatically.");
+            gradeExam();
         }
+    }, 1000);
+}
 
-        window.addEventListener('DOMContentLoaded', startTimer);
-    </script>
+function toggleAnswers() {
+    document.querySelectorAll('.answer-box').forEach(el => el.classList.toggle('hidden'));
+}
+
+// ==================== GRADING ====================
+function gradeExam() {
+    let correctCount = 0;
+    const correctAnswersLetters = [
+        'b','b','b','b',  // Q1-4: Arithmetic Seq & Sum
+        'b','b','b','c',  // Q5-8: Arithmetic Means
+        'c','b','b','b',  // Q9-12: Sigma Notation
+        'b','b','b','b'   // Q13-16: Apps & SAT Tips
+    ];
+    
+    let sec1 = 0, sec2 = 0, sec3 = 0, sec4 = 0;
+    
+    for (let i = 1; i <= 16; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const li = document.getElementById(`q-${i}`);
+        const isCorrect = selected && selected.value === correctAnswersLetters[i-1];
+        
+        if (isCorrect) {
+            correctCount++;
+            li.classList.add('correct');
+            li.classList.remove('incorrect');
+            if (i <= 4) sec1++;
+            else if (i <= 8) sec2++;
+            else if (i <= 12) sec3++;
+            else sec4++;
+        } else {
+            li.classList.add('incorrect');
+            li.classList.remove('correct');
+        }
+    }
+
+    const score = (correctCount / 16) * 100;
+    const successRate = Math.round(score);
+    
+    document.getElementById('res-total').textContent = `${Math.round(score)} / 100`;
+    document.getElementById('res-name').textContent = document.getElementById('studentName').value || (currentLang === 'ar' ? 'طالب' : 'Student');
+    document.getElementById('res-date').textContent = new Date().toLocaleDateString(currentLang === 'ar' ? 'ar-AE' : 'en-US');
+    
+    document.getElementById('sec1-score').textContent = `${sec1}/4`;
+    document.getElementById('sec2-score').textContent = `${sec2}/4`;
+    document.getElementById('sec3-score').textContent = `${sec3}/4`;
+    document.getElementById('sec4-score').textContent = `${sec4}/4`;
+    
+    const badge = document.getElementById('success-badge');
+    const percent = document.getElementById('success-percent');
+    percent.textContent = `${successRate}%`;
+    
+    if (currentLang === 'ar') {
+        if (successRate >= 90) { badge.textContent = 'ممتاز'; badge.className = 'success-badge grade-excellent'; }
+        else if (successRate >= 75) { badge.textContent = 'جيد جداً'; badge.className = 'success-badge grade-good'; }
+        else if (successRate >= 50) { badge.textContent = 'جيد'; badge.className = 'success-badge grade-pass'; }
+        else { badge.textContent = 'يحتاج تحسين'; badge.className = 'success-badge grade-fail'; }
+    } else {
+        if (successRate >= 90) { badge.textContent = 'Excellent'; badge.className = 'success-badge grade-excellent'; }
+        else if (successRate >= 75) { badge.textContent = 'Very Good'; badge.className = 'success-badge grade-good'; }
+        else if (successRate >= 50) { badge.textContent = 'Good'; badge.className = 'success-badge grade-pass'; }
+        else { badge.textContent = 'Needs Improvement'; badge.className = 'success-badge grade-fail'; }
+    }
+    
+    document.getElementById('results-panel').classList.remove('hidden');
+    document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('sendEmailBtn').classList.remove('hidden');
+}
+
+// ==================== EMAIL ====================
+function sendResultsToEmail() {
+    const btn = document.getElementById('sendEmailBtn');
+    const status = document.getElementById('emailStatus');
+    btn.disabled = true;
+    btn.textContent = currentLang === 'ar' ? '⏳ جاري الإرسال...' : '⏳ Sending...';
+
+    const name = document.getElementById('studentName').value || 'N/A';
+    const studentClass = document.getElementById('studentClass').value || (currentLang === 'ar' ? 'غير محدد' : 'N/A');
+    const date = document.querySelector('input[type="text"]').value || new Date().toLocaleDateString(currentLang === 'ar' ? 'ar-AE' : 'en-US');
+    const score = document.getElementById('res-total').textContent;
+    const successRate = document.getElementById('success-percent').textContent;
+    const sec1 = document.getElementById('sec1-score').textContent;
+    const sec2 = document.getElementById('sec2-score').textContent;
+    const sec3 = document.getElementById('sec3-score').textContent;
+    const sec4 = document.getElementById('sec4-score').textContent;
+
+    const dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    const font = currentLang === 'ar' ? 'Cairo' : 'Inter';
+    
+    const sectionNames = {
+        ar: ['المتتالية الحسابية وقوانين المجموع', 'الوسط الحسابي', 'رمز المجموع (Sigma)', 'التطبيقات ونصائح SAT'],
+        en: ['Arithmetic Sequence & Sum Formulas', 'Arithmetic Means', 'Sigma Notation', 'Applications & SAT Tips']
+    };
+    const sn = sectionNames[currentLang];
+
+    let answersHTML = `<div dir="${dir}" style="font-family: '${font}', sans-serif;">
+        <h3 style="color:#0d9488;">📊 ${currentLang === 'ar' ? 'تفصيل الأداء - امتحان المتتاليات والمتسلسلات الحسابية (2.3)' : 'Performance Details - Arithmetic Sequences & Series Exam (2.3)'}:</h3>
+        <p><strong>${currentLang === 'ar' ? 'الطالب' : 'Student'}:</strong> ${name} | <strong>${currentLang === 'ar' ? 'الشعبة' : 'Class'}:</strong> ${studentClass}</p>
+        <ul>
+            <li>${sn[0]}: ${sec1}</li>
+            <li>${sn[1]}: ${sec2}</li>
+            <li>${sn[2]}: ${sec3}</li>
+            <li>${sn[3]}: ${sec4}</li>
+        </ul>
+        <table style="border:1px solid #e5e7eb; border-collapse:collapse; width:100%; font-size:14px; direction: ${dir};">
+        <tr style="background:#0d9488; color:white;"><th style="border:1px solid #e5e7eb; padding:8px;">${currentLang === 'ar' ? 'السؤال' : 'Q#'}</th><th style="border:1px solid #e5e7eb; padding:8px;">${currentLang === 'ar' ? 'الإجابة المختارة' : 'Selected'}</th><th style="border:1px solid #e5e7eb; padding:8px;">${currentLang === 'ar' ? 'الحالة' : 'Status'}</th></tr>`;
+    
+    const correctAnswersLetters = ['b','b','b','b','b','b','b','c','c','b','b','b','b','b','b','b'];
+    
+    for (let i = 1; i <= 16; i++) {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        const isCorrect = sel && sel.value === correctAnswersLetters[i-1];
+        answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">${i}</td><td style="border:1px solid #e5e7eb; padding:6px;">${sel ? sel.value.toUpperCase() : '-'}</td><td style="border:1px solid #e5e7eb; padding:6px; color:${isCorrect ? 'green' : 'red'}">${isCorrect ? '✅ ' + (currentLang === 'ar' ? 'صحيح' : 'Correct') : '❌ ' + (currentLang === 'ar' ? 'خطأ' : 'Wrong')}</td></tr>`;
+    }
+    answersHTML += '</table></div>';
+
+    const PUBLIC_KEY = "Rb3Lq8tXaFmc5YHUH";
+    const SERVICE_ID = "service_w15m64i";
+    const TEMPLATE_ID = "template_5b0u2tq";
+    const TARGET_EMAIL = "mohammedhesham872@gmail.com";
+
+    emailjs.init(PUBLIC_KEY);
+    const templateParams = {
+        to_email: TARGET_EMAIL,
+        student_name: name,
+        exam_date: date,
+        total_score: score,
+        success_rate: successRate,
+        answers_table: answersHTML
+    };
+
+    emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+        .then(() => {
+            status.textContent = currentLang === 'ar' ? '✅ تم الإرسال بنجاح! تحقق من Gmail.' : '✅ Sent successfully! Check Gmail.';
+            status.style.color = '#059669';
+            btn.textContent = currentLang === 'ar' ? '✓ تم الإرسال' : '✓ Sent';
+        })
+        .catch(err => {
+            status.textContent = currentLang === 'ar' ? '❌ فشل الإرسال. تحقق من الإعدادات.' : '❌ Failed to send. Check settings.';
+            status.style.color = '#dc2626';
+            btn.disabled = false;
+            btn.textContent = currentLang === 'ar' ? '📧 إعادة المحاولة' : '📧 Retry';
+            console.error('EmailJS Error:', err);
+        });
+}
+
+// Initialize
+window.addEventListener('DOMContentLoaded', () => {
+    renderExam();
+    startTimer();
+});
+</script>
 </body>
 </html>
