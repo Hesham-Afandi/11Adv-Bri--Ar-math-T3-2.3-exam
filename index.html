@@ -441,30 +441,33 @@ function toggleAnswers() {
 function gradeExam() {
     let correctCount = 0;
     const correctAnswersLetters = [
-        'b','b','b','b',  // Q1-4: Arithmetic Seq & Sum
-        'b','b','b','c',  // Q5-8: Arithmetic Means
-        'c','b','b','b',  // Q9-12: Sigma Notation
-        'b','b','b','b'   // Q13-16: Apps & SAT Tips
+        'b','b','b','b',  // Q0-3: Arithmetic Seq & Sum
+        'b','b','b','c',  // Q4-7: Arithmetic Means
+        'c','b','b','b',  // Q8-11: Sigma Notation
+        'b','b','b','b'   // Q12-15: Apps & SAT Tips
     ];
     
     let sec1 = 0, sec2 = 0, sec3 = 0, sec4 = 0;
     
-    for (let i = 1; i <= 16; i++) {
+    for (let i = 0; i < 16; i++) {
         const selected = document.querySelector(`input[name="q${i}"]:checked`);
         const li = document.getElementById(`q-${i}`);
-        const isCorrect = selected && selected.value === correctAnswersLetters[i-1];
         
-        if (isCorrect) {
-            correctCount++;
-            li.classList.add('correct');
-            li.classList.remove('incorrect');
-            if (i <= 4) sec1++;
-            else if (i <= 8) sec2++;
-            else if (i <= 12) sec3++;
-            else sec4++;
-        } else {
-            li.classList.add('incorrect');
-            li.classList.remove('correct');
+        if (li) {
+            const isCorrect = selected && selected.value === correctAnswersLetters[i];
+            
+            if (isCorrect) {
+                correctCount++;
+                li.classList.add('correct');
+                li.classList.remove('incorrect');
+                if (i < 4) sec1++;
+                else if (i < 8) sec2++;
+                else if (i < 12) sec3++;
+                else sec4++;
+            } else {
+                li.classList.add('incorrect');
+                li.classList.remove('correct');
+            }
         }
     }
 
@@ -541,10 +544,10 @@ function sendResultsToEmail() {
     
     const correctAnswersLetters = ['b','b','b','b','b','b','b','c','c','b','b','b','b','b','b','b'];
     
-    for (let i = 1; i <= 16; i++) {
+    for (let i = 0; i < 16; i++) {
         const sel = document.querySelector(`input[name="q${i}"]:checked`);
-        const isCorrect = sel && sel.value === correctAnswersLetters[i-1];
-        answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">${i}</td><td style="border:1px solid #e5e7eb; padding:6px;">${sel ? sel.value.toUpperCase() : '-'}</td><td style="border:1px solid #e5e7eb; padding:6px; color:${isCorrect ? 'green' : 'red'}">${isCorrect ? '✅ ' + (currentLang === 'ar' ? 'صحيح' : 'Correct') : '❌ ' + (currentLang === 'ar' ? 'خطأ' : 'Wrong')}</td></tr>`;
+        const isCorrect = sel && sel.value === correctAnswersLetters[i];
+        answersHTML += `<tr><td style="border:1px solid #e5e7eb; padding:6px;">${i + 1}</td><td style="border:1px solid #e5e7eb; padding:6px;">${sel ? sel.value.toUpperCase() : '-'}</td><td style="border:1px solid #e5e7eb; padding:6px; color:${isCorrect ? 'green' : 'red'}">${isCorrect ? '✅ ' + (currentLang === 'ar' ? 'صحيح' : 'Correct') : '❌ ' + (currentLang === 'ar' ? 'خطأ' : 'Wrong')}</td></tr>`;
     }
     answersHTML += '</table></div>';
 
